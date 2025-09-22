@@ -1,0 +1,36 @@
+{
+  "name": "rwazitest",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "lint": "biome check",
+    "lint:fix": "biome check --write --no-errors-on-unmatched",
+    "migration:generate": "npx ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate src/typeorm/migrations/{migrationName} -d src/configs/database.config.ts",
+    "start:dev": "ts-node --require tsconfig-paths/register src/main.ts --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "moment": "^2.30.1",
+    "mysql2": "^3.15.0",
+    "typeorm": "^0.3.27"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/moment": "^2.11.29",
+    "@types/node": "^24.5.2",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.2"
+  }
+}
