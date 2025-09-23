@@ -5,3 +5,5 @@ temp/
 *.log
 Dockerfile
 docker-compose.yml
+src/**/*.spec.ts
+src/utils/unit-test.utils.ts
