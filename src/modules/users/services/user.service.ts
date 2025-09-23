@@ -11,7 +11,7 @@ import {UserRegistrationDto} from '../models/user.dto'
 import {UserRepository} from '../repositories/user.repository'
 
 export class UserService {
-	private repository: UserRepository
+	repository: UserRepository
 
 	constructor() {
 		this.repository = new UserRepository()
