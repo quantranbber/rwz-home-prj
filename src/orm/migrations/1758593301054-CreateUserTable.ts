@@ -1,7 +1,7 @@
 import {MigrationInterface, QueryRunner} from 'typeorm'
 
-export class CreateUserTable1758555139386 implements MigrationInterface {
-	name = 'CreateUserTable1758555139386'
+export class CreateUserTable1758593301054 implements MigrationInterface {
+	name = 'CreateUserTable1758593301054'
 
 	public async up(queryRunner: QueryRunner): Promise<void> {
 		await queryRunner.query(

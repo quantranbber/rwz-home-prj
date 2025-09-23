@@ -1,4 +1,4 @@
-import {HttpStatusCode, ResponseMessage} from '@/constants/common.constant'
+import {HttpStatusCode, ResponseMessage} from '@/enums/common.enum'
 import {AuthRequest} from '@/models/auth.request'
 import {HandledException} from '@/models/handled.exception'
 import {HttpResponse} from '@/models/response.dto'
@@ -12,16 +12,65 @@ export class UserController {
 		this.userService = new UserService()
 	}
 
-	async getUserById(req: Request, res: Response): Promise<void> {
-		try {
-			const user = await this.userService.getUserById(req.params.id)
+	async getMe(req: AuthRequest, res: Response) {
+		return res.json(
+			new HttpResponse({
+				message: ResponseMessage.SUCCESS,
+				data: req.user,
+			}).build(),
+		)
+	}
 
-			if (!user) {
-				res
-					.json(HttpStatusCode.BAD_REQUEST)
-					.json(new HttpResponse({message: ResponseMessage.NOT_FOUND}))
+	async login(req: Request, res: Response) {
+		try {
+			const data = await this.userService.login(
+				req.body.username,
+				req.body.password,
+			)
+
+			return res.json(
+				new HttpResponse({message: ResponseMessage.SUCCESS, data}).build(),
+			)
+		} catch (err) {
+			if (err instanceof HandledException) {
+				return res
+					.status(err.statusCode)
+					.json(new HttpResponse({message: err.message}).build())
 			}
-			res.json(
+			return res.status(HttpStatusCode.INTERNAL_SERVER_ERROR).json(
+				new HttpResponse({
+					message: ResponseMessage.INTERNAL_SERVER_ERROR,
+				}).build(),
+			)
+		}
+	}
+
+	async register(req: Request, res: Response) {
+		try {
+			const data = await this.userService.register(req.body)
+
+			return res.json(
+				new HttpResponse({message: ResponseMessage.SUCCESS, data}).build(),
+			)
+		} catch (err) {
+			if (err instanceof HandledException) {
+				return res
+					.status(err.statusCode)
+					.json(new HttpResponse({message: err.message}).build())
+			}
+			return res.status(HttpStatusCode.INTERNAL_SERVER_ERROR).json(
+				new HttpResponse({
+					message: ResponseMessage.INTERNAL_SERVER_ERROR,
+				}).build(),
+			)
+		}
+	}
+
+	async getUserById(req: AuthRequest, res: Response) {
+		try {
+			const user = await this.userService.getUserById(req.user.id)
+
+			return res.json(
 				new HttpResponse({
 					message: ResponseMessage.SUCCESS,
 					data: user,
@@ -29,57 +78,40 @@ export class UserController {
 			)
 		} catch (err) {
 			if (err instanceof HandledException) {
-				res
+				return res
 					.status(err.statusCode)
 					.json(new HttpResponse({message: err.message}))
 			}
-			res
-				.status(HttpStatusCode.INTERNAL_SERVER_ERROR)
-				.json(
-					new HttpResponse({message: ResponseMessage.INTERNAL_SERVER_ERROR}),
-				)
+			return res.status(HttpStatusCode.INTERNAL_SERVER_ERROR).json(
+				new HttpResponse({
+					message: ResponseMessage.INTERNAL_SERVER_ERROR,
+				}).build(),
+			)
 		}
 	}
 
-	async register(req: Request, res: Response): Promise<void> {
-		try {
-			const data = await this.userService.register(req.body)
-
-			res.json(new HttpResponse({message: ResponseMessage.SUCCESS, data}))
-		} catch (err) {
-			if (err instanceof HandledException) {
-				res
-					.status(err.statusCode)
-					.json(new HttpResponse({message: err.message}))
-			}
-			res
-				.status(HttpStatusCode.INTERNAL_SERVER_ERROR)
-				.json(
-					new HttpResponse({message: ResponseMessage.INTERNAL_SERVER_ERROR}),
-				)
-		}
-	}
-
-	async forgotPassword(req: AuthRequest, res: Response): Promise<void> {
+	async forgotPassword(req: AuthRequest, res: Response) {
 		try {
 			await this.userService.forgotPassword(req.user.id)
 
-			res.json(new HttpResponse({message: ResponseMessage.SUCCESS}))
+			return res.json(
+				new HttpResponse({message: ResponseMessage.SUCCESS}).build(),
+			)
 		} catch (err) {
 			if (err instanceof HandledException) {
-				res
+				return res
 					.status(err.statusCode)
-					.json(new HttpResponse({message: err.message}))
+					.json(new HttpResponse({message: err.message}).build())
 			}
-			res
-				.status(HttpStatusCode.INTERNAL_SERVER_ERROR)
-				.json(
-					new HttpResponse({message: ResponseMessage.INTERNAL_SERVER_ERROR}),
-				)
+			return res.status(HttpStatusCode.INTERNAL_SERVER_ERROR).json(
+				new HttpResponse({
+					message: ResponseMessage.INTERNAL_SERVER_ERROR,
+				}).build(),
+			)
 		}
 	}
 
-	async changePassword(req: AuthRequest, res: Response): Promise<void> {
+	async changePassword(req: AuthRequest, res: Response) {
 		try {
 			await this.userService.changePassword(
 				req.user.id,
@@ -87,18 +119,20 @@ export class UserController {
 				req.body.password,
 			)
 
-			res.json(new HttpResponse({message: ResponseMessage.SUCCESS}))
+			return res.json(
+				new HttpResponse({message: ResponseMessage.SUCCESS}).build(),
+			)
 		} catch (err) {
 			if (err instanceof HandledException) {
-				res
+				return res
 					.status(err.statusCode)
-					.json(new HttpResponse({message: err.message}))
+					.json(new HttpResponse({message: err.message}).build())
 			}
-			res
-				.status(HttpStatusCode.INTERNAL_SERVER_ERROR)
-				.json(
-					new HttpResponse({message: ResponseMessage.INTERNAL_SERVER_ERROR}),
-				)
+			return res.status(HttpStatusCode.INTERNAL_SERVER_ERROR).json(
+				new HttpResponse({
+					message: ResponseMessage.INTERNAL_SERVER_ERROR,
+				}).build(),
+			)
 		}
 	}
 }

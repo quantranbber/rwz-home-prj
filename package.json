@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
+    "build": "tsc && tsc-alias",
     "lint": "biome check",
     "lint:fix": "biome check --write --no-errors-on-unmatched",
-    "migration:generate": "npx ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate src/typeorm/migrations/{migrationName} -d src/configs/database.config.ts",
+    "migration:generate": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate src/typeorm/migrations/{migrationName} -d src/configs/database.config.ts",
+    "migration:up": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d src/configs/database.config.ts",
     "start:dev": "ts-node --require tsconfig-paths/register src/main.ts --watch"
   },
   "author": "",
@@ -25,11 +27,17 @@
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
     "@types/bcrypt": "^6.0.0",
+    "@types/chai": "^5.2.2",
     "@types/express": "^5.0.3",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/mocha": "^10.0.10",
     "@types/moment": "^2.11.29",
     "@types/node": "^24.5.2",
+    "@types/sinon": "^17.0.4",
+    "mocha": "^11.7.2",
+    "sinon": "^21.0.0",
     "ts-node": "^10.9.2",
+    "tsc-alias": "^1.8.16",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.2"
   }

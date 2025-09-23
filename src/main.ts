@@ -6,6 +6,7 @@ const app: Application = express()
 const port: number = 3000
 
 app.use(express.json())
+app.use('/health', (_req, res) => res.send('success'))
 app.use('/', routes)
 
 AppDataSource.initialize()

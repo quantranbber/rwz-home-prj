@@ -1,4 +1,4 @@
-import {HttpStatusCode, ResponseMessage} from '@/constants/common.constant'
+import {HttpStatusCode, ResponseMessage} from '@/enums/common.enum'
 
 export class HandledException extends Error {
 	statusCode: HttpStatusCode

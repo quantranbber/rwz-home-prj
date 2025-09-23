@@ -3,7 +3,7 @@ import {BaseEntity} from './base.entity'
 
 @Entity({name: 'users'})
 export class UserEntity extends BaseEntity {
-	@Column({length: 50, unique: true})
+	@Column({length: 50})
 	username: string
 
 	@Column()

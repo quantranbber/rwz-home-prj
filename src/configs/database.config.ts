@@ -1,4 +1,4 @@
-import entities from '@/typeorm/entities'
+import entities from '@/orm/entities'
 import {DataSource} from 'typeorm'
 import {env} from './env.config'
 
@@ -12,5 +12,5 @@ export const AppDataSource = new DataSource({
 	entities,
 	synchronize: false,
 	logging: env.APP.ENV === 'local',
-	migrations: ['src/typeorm/migrations/**/*{.ts,.js}'],
+	migrations: ['src/orm/migrations/**/*{.ts,.js}'],
 })

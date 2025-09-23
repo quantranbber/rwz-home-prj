@@ -1,5 +1,5 @@
 import {AppDataSource} from '@/configs/database.config'
-import {UserEntity} from '@/typeorm/entities/user.entity'
+import {UserEntity} from '@/orm/entities/user.entity'
 import moment from 'moment'
 import {Repository} from 'typeorm'
 
@@ -12,6 +12,14 @@ export class UserRepository {
 
 	async getUserById(id: string) {
 		return this.repository.findOneBy({id})
+	}
+
+	async getUserByUsername(username: string) {
+		return this.repository.findOneBy({username})
+	}
+
+	async checkExistUsername(username: string) {
+		return this.repository.existsBy({username})
 	}
 
 	async create(username: string, password: string) {
