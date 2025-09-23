@@ -1,20 +1,20 @@
 FROM node:22-alpine AS base
 
-RUN npm install -g ts-node pm2
+RUN npm i -g pnpm pm2
 
 FROM base AS dependencies
 
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install
 
 FROM base AS build
 
 WORKDIR /app
 COPY . .
 COPY --from=dependencies /app/node_modules ./node_modules
-COPY tsconfig.json ./
-RUN npm run build
+RUN pnpm build
+RUN pnpm prune --prod
 
 FROM base AS deploy
 

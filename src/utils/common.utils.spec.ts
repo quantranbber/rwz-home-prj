@@ -36,7 +36,7 @@ describe('CommonUtils', () => {
 	describe('decodeToken', () => {
 		it('should decode jwt successful and return result equal to mock decoded', () => {
 			const jwt =
-				'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlmODlhMjk3LWZmMTAtNGFhZC05MTBkLWY0NTYxYjY3OGY5YSIsInVzZXJuYW1lIjoiMTMyMyIsImlhdCI6MTc1ODYzMjA2MiwiZXhwIjoxNzU4NjMyMzYyfQ.EYKcw55XhwXCGJ-w6f4lG5eJ64ge5OqKM-xiEj0hmZM'
+				'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjlmODlhMjk3LWZmMTAtNGFhZC05MTBkLWY0NTYxYjY3OGY5YSIsInVzZXJuYW1lIjoiMTMyMyIsImlhdCI6MTc1ODYzMjA2MiwiZXhwIjoyMDAwMDAwMDAwMH0.HbExN7gVNhkL_RMPgzyBQ1GtdXjcny8jGVCmH-sYvsg'
 			const mockDecoded = {
 				id: '9f89a297-ff10-4aad-910d-f4561b678f9a',
 				username: '1323',

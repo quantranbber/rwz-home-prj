@@ -11,7 +11,8 @@
     "start:dev": "ts-node --require tsconfig-paths/register src/main.ts --watch",
     "coverage:unit": "nyc --nycrc-path=configs/.nycrc.yaml npm run test:unit",
     "test:unit": "mocha --config=configs/.mocharc.yaml",
-    "test:unit:coverage": "npm run coverage:unit"
+    "test:unit:coverage": "npm run coverage:unit",
+    "test:it": "newman run api-tests/collections/rwj-ok-collection.postman_collection.json --environment api-tests/rwj_env.postman_environment.json -r cli"
   },
   "author": "",
   "license": "ISC",
@@ -40,6 +41,7 @@
     "@types/sinon": "^17.0.4",
     "chai": "^4.2.0",
     "mocha": "^10.2.0",
+    "newman": "^6.2.1",
     "nyc": "^17.1.0",
     "sinon": "^21.0.0",
     "ts-node": "^10.9.2",

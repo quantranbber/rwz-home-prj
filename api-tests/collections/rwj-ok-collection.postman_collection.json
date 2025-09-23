@@ -1,0 +1,622 @@
+{
+	"info": {
+		"_postman_id": "5c18382d-f38a-4318-bd7b-dbad48b1c061",
+		"name": "rwj-ok-collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "9301427"
+	},
+	"item": [
+		{
+			"name": "1. create new user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have not null data\", function () {\r",
+							"    pm.expect(jsonData?.data?.token !== null).to.be.true\r",
+							"});\r",
+							"\r",
+							"pm.environment.set(\"jwt\", jsonData?.data?.token);\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"johndoe\",\r\n    \"password\": \"test\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:3000/users",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. try login by new account",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});\r",
+							"pm.test(\"Have not null data\", function () {\r",
+							"    pm.expect(jsonData?.data?.token !== null).to.be.true\r",
+							"});\r",
+							"\r",
+							"pm.environment.set(\"jwt\", jsonData?.data?.token);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"johndoe\",\r\n    \"password\": \"test\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:3000/users/login",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"users",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. get personal info",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});\r",
+							"pm.test(\"Have not null data\", function () {\r",
+							"    pm.expect(jsonData?.data !== null).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have expect username\", function () {\r",
+							"    pm.expect(jsonData?.data?.username === 'johndoe').to.be.true\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/users/me",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"users",
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5. request forgot password",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/users/forgot-password",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"users",
+						"forgot-password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6. get verification code info",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});\r",
+							"pm.test(\"Have not null data\", function () {\r",
+							"    pm.expect(jsonData?.data !== null).to.be.true\r",
+							"});\r",
+							"\r",
+							"pm.environment.set(\"verificationCode\", jsonData?.data?.verificationCode);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/users/detail",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"users",
+						"detail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "7. change password",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"password\": \"newpassword\",\r\n    \"verificationCode\": \"{{verificationCode}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:3000/users/change-password",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"users",
+						"change-password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "8. list nearby places",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});\r",
+							"pm.test(\"Have not null data\", function () {\r",
+							"    pm.expect(jsonData?.data !== null).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have an array of items\", function () {\r",
+							"    pm.expect(jsonData?.data?.items?.length > 0).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have expected total items\", function () {\r",
+							"    pm.expect(jsonData?.data?.totalItems === 9).to.be.true\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/places?lat=21.009874436083805&long=105.83265549705176",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"places"
+					],
+					"query": [
+						{
+							"key": "lat",
+							"value": "21.009874436083805"
+						},
+						{
+							"key": "long",
+							"value": "105.83265549705176"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "9. try filter distance",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});\r",
+							"pm.test(\"Have not null data\", function () {\r",
+							"    pm.expect(jsonData?.data !== null).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have an array of items\", function () {\r",
+							"    pm.expect(jsonData?.data?.items?.length > 0).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have expected total items\", function () {\r",
+							"    pm.expect(jsonData?.data?.totalItems === 5).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have no item got distance more than 1k meters\", function () {\r",
+							"    pm.expect(jsonData?.data?.items.every((el) => el?.distanceMeters < 1000)).to.be.true\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/places?lat=21.009874436083805&long=105.83265549705176&distance=1",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"places"
+					],
+					"query": [
+						{
+							"key": "lat",
+							"value": "21.009874436083805"
+						},
+						{
+							"key": "long",
+							"value": "105.83265549705176"
+						},
+						{
+							"key": "distance",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "10. try search place name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});\r",
+							"pm.test(\"Have not null data\", function () {\r",
+							"    pm.expect(jsonData?.data !== null).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have an array of items\", function () {\r",
+							"    pm.expect(jsonData?.data?.items?.length > 0).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have expected total items\", function () {\r",
+							"    pm.expect(jsonData?.data?.totalItems === 3).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have every items with expect keyword search\", function () {\r",
+							"    pm.expect(jsonData?.data?.items.every((el) => el?.name.includes('Trường'))).to.be.true\r",
+							"});\r",
+							"\r",
+							"pm.environment.set(\"favouritePlaceId\", jsonData?.data?.items[0]?.id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/places?lat=21.009874436083805&long=105.83265549705176&search=Trường",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"places"
+					],
+					"query": [
+						{
+							"key": "lat",
+							"value": "21.009874436083805"
+						},
+						{
+							"key": "long",
+							"value": "105.83265549705176"
+						},
+						{
+							"key": "search",
+							"value": "Trường"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "11. favourite a place",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/places/:id/favourite",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"places",
+						":id",
+						"favourite"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{favouritePlaceId}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "12. list personal favourite places",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const jsonData = pm.response.json();\r",
+							"pm.test(\"Have success message\", function () {\r",
+							"    pm.expect(jsonData?.message === 'SUCCESS').to.be.true\r",
+							"});\r",
+							"pm.test(\"Have expected total items\", function () {\r",
+							"    pm.expect(jsonData?.data?.totalItems === 1).to.be.true\r",
+							"});\r",
+							"pm.test(\"Have expected place id\", function () {\r",
+							"    pm.expect(jsonData?.data?.items[0]?.id === pm.environment.get(\"favouritePlaceId\")).to.be.true\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:3000/places/favourites",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"places",
+						"favourites"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

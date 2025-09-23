@@ -6,6 +6,7 @@ extension:
   - '.ts'
 exclude:
   - src/**/*.spec.ts
+  - api-tests
   - configs
   - dist
   - node_modules
