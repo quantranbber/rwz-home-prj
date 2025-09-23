@@ -6,16 +6,14 @@ FROM base AS dependencies
 
 WORKDIR /app
 COPY package*.json ./
-RUN npm install --only=production
-
-RUN npm run build
+RUN npm install
 
 FROM base AS build
 
 WORKDIR /app
 COPY . .
 COPY --from=dependencies /app/node_modules ./node_modules
-RUN pnpm build
+COPY tsconfig.json ./
 RUN npm run build
 
 FROM base AS deploy

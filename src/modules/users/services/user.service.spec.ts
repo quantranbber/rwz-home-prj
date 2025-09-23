@@ -1,5 +1,6 @@
 import {HttpStatusCode, ResponseMessage} from '@/enums/common.enum'
 import {HandledException} from '@/models/handled.exception'
+import {UserEntity} from '@/orm/entities/user.entity'
 import {errorAssertion} from '@/utils/unit-test.utils'
 import {expect} from 'chai'
 import {describe, it} from 'mocha'
@@ -7,18 +8,17 @@ import sinon from 'sinon'
 import {UserService} from './user.service'
 
 describe('UserService', () => {
-	// const commonService: any = {};
-	const repository: any = {}
-	const mockUserEntity: any = {
+	const uuid = 'ec91d41e-6e14-4aa2-abea-1e7e3c38c569'
+	const date = new Date()
+	const mockUserEntity: UserEntity = {
+		id: uuid,
 		username: 'test',
 		password: '$2b$10$Is7bK0.dYbZyp9.pqOfB2.3c9dAoFxdXdDEvcjqcVWrX0n4IR2V9a',
+		createdAt: date,
+		updatedAt: date,
+		verificationCode: null,
+		verificationExpiredAt: null,
 	}
-	// const userRepository: any = {};
-
-	repository.getUserByUsername = sinon.stub()
-	//   repository.getUsers = sinon.stub();
-	//   repository.getUserById = sinon.stub();
-	// userRepository.getUserById = sinon.stub();
 
 	const service: UserService = new UserService()
 
@@ -91,7 +91,7 @@ describe('UserService', () => {
 	describe('getUserById()', () => {
 		describe('getUserById() successfull call', () => {
 			it('returns entity when orm return entity', done => {
-				const id = 'ec91d41e-6e14-4aa2-abea-1e7e3c38c569'
+				const id = uuid
 				const mockEntityResult = mockUserEntity
 				service.repository = {
 					getUserById: sinon.fake.resolves(mockEntityResult),
@@ -155,7 +155,7 @@ describe('UserService', () => {
 	describe('forgotPassword()', () => {
 		describe('forgotPassword() successfull call', () => {
 			it('persist verification code success when repository return success', done => {
-				const id = 'ec91d41e-6e14-4aa2-abea-1e7e3c38c569'
+				const id = uuid
 				service.repository = {
 					saveVerificationCode: sinon.fake.resolves(undefined),
 				} as any
@@ -174,13 +174,13 @@ describe('UserService', () => {
 		describe('changePassword() successfull call', () => {
 			it('change password success when verification code matchs', done => {
 				const request = {
-					userId: 'ec91d41e-6e14-4aa2-abea-1e7e3c38c569',
+					userId: uuid,
 					verificationCode: '1234',
 					password: '1234',
 				}
 				const mockEntityResult = mockUserEntity
 				mockEntityResult.verificationCode = '1234'
-				mockEntityResult.verificationExpiredAt = '2099-10-23 11:00:00'
+				mockEntityResult.verificationExpiredAt = new Date('2099-10-23 11:00:00')
 				service.repository = {
 					getUserById: sinon.fake.resolves(mockEntityResult),
 					changePassword: sinon.fake.resolves(undefined),
@@ -201,13 +201,13 @@ describe('UserService', () => {
 		describe('changePassword() unsuccessfull call', () => {
 			it('throws error when verification code does not matchs', done => {
 				const request = {
-					userId: 'ec91d41e-6e14-4aa2-abea-1e7e3c38c569',
+					userId: uuid,
 					verificationCode: '4567',
 					password: '4567',
 				}
 				const mockEntityResult = mockUserEntity
 				mockEntityResult.verificationCode = '1234'
-				mockEntityResult.verificationExpiredAt = '2099-10-23 11:00:00'
+				mockEntityResult.verificationExpiredAt = new Date('2099-10-23 11:00:00')
 				service.repository = {
 					getUserById: sinon.fake.resolves(mockEntityResult),
 				} as any
@@ -230,13 +230,13 @@ describe('UserService', () => {
 			})
 			it('throws error when verification code expired', done => {
 				const request = {
-					userId: 'ec91d41e-6e14-4aa2-abea-1e7e3c38c569',
+					userId: uuid,
 					verificationCode: '1234',
 					password: '4567',
 				}
 				const mockEntityResult = mockUserEntity
 				mockEntityResult.verificationCode = '1234'
-				mockEntityResult.verificationExpiredAt = '2001-10-23 11:00:00'
+				mockEntityResult.verificationExpiredAt = new Date('2001-10-23 11:00:00')
 				service.repository = {
 					getUserById: sinon.fake.resolves(mockEntityResult),
 				} as any

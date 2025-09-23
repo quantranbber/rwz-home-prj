@@ -4,7 +4,7 @@ import {ListFavoritesDto, ListPlacesDto} from '../models/place.model'
 import {PlaceRepository} from '../repositories/place.repository'
 
 export class PlaceService {
-	private repository: PlaceRepository
+	repository: PlaceRepository
 
 	constructor() {
 		this.repository = new PlaceRepository()
