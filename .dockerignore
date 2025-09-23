@@ -7,3 +7,5 @@ Dockerfile
 docker-compose.yml
 src/**/*.spec.ts
 src/utils/unit-test.utils.ts
+api-tests
+configs
